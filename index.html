@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Слайдер JS</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    width:600px;
+}
+
+.slider-box{
+    position:relative;
+    width:100%;
+    margin-top:70px;
+}
+
+.track{
+    width:100%;
+    height:10px;
+    background:#ddd;
+    border-radius:10px;
+    position:relative;
+}
+
+.progress{
+    width:0;
+    height:10px;
+    background:#2ecc71;
+    border-radius:10px;
+}
+
+.thumb{
+    width:28px;
+    height:28px;
+    background:#3498db;
+    border-radius:50%;
+    position:absolute;
+    top:-9px;
+    left:0;
+    cursor:pointer;
+}
+
+.value{
+    position:absolute;
+    top:-45px;
+    left:0;
+    font-size:22px;
+    font-weight:bold;
+    color:#333;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Слайдер</h2>
+
+    <div class="slider-box">
+
+        <div class="value">0</div>
+
+        <div class="track">
+
+            <div class="progress"></div>
+
+            <div class="thumb"></div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const track = document.querySelector(".track");
+const thumb = document.querySelector(".thumb");
+const progress = document.querySelector(".progress");
+const value = document.querySelector(".value");
+
+let isDragging = false;
+
+thumb.addEventListener("mousedown", function(){
+
+    isDragging = true;
+
+});
+
+document.addEventListener("mouseup", function(){
+
+    isDragging = false;
+
+});
+
+document.addEventListener("mousemove", function(e){
+
+    if(!isDragging) return;
+
+    const rect = track.getBoundingClientRect();
+
+    let x = e.clientX - rect.left;
+
+    if(x < 0){
+        x = 0;
+    }
+
+    if(x > rect.width){
+        x = rect.width;
+    }
+
+    thumb.style.left = (x - 14) + "px";
+
+    progress.style.width = x + "px";
+
+    let percent = Math.round((x / rect.width) * 100);
+
+    value.innerText = percent;
+
+    value.style.left = (x - 10) + "px";
+
+});
+
+</script>
+
+</body>
+</html>
